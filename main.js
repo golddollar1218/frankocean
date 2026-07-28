@@ -37,7 +37,7 @@ function wireCopyButtons() {
 
 function revealOnScroll() {
   const nodes = document.querySelectorAll(
-    ".about-timeline, .mascot-frame, .buy-heading, .buy-steps, .rep, .ca-box, .chart-shell, .token-meta, .x-card"
+    ".about-timeline, .mascot-frame, .buy-heading, .buy-steps, .rep, .ca-box, .chart-shell, .token-meta, .x-card, .tiktok-shell, .watch-copy"
   );
   if (!("IntersectionObserver" in window)) return;
 
