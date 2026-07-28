@@ -1,17 +1,4 @@
-const CA = "0x9ade17e508b7ec82b57db5f21cf5aca81aa50116";
-
-const GALLERY = [
-  "img/gallery/1.jpg",
-  "img/gallery/2.jpg",
-  "img/gallery/3.jpg",
-  "img/gallery/4.jpg",
-  "img/gallery/5.jpg",
-  "img/gallery/6.jpg",
-  "img/gallery/7.jpg",
-  "img/gallery/8.jpg",
-  "img/gallery/9.jpg",
-  "img/gallery/10.jpg",
-];
+const CA = "";
 
 async function copyText(text) {
   try {
@@ -34,7 +21,8 @@ async function copyText(text) {
 function wireCopyButtons() {
   document.querySelectorAll("[data-ca]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const value = btn.getAttribute("data-ca") || CA;
+      const value = (btn.getAttribute("data-ca") || CA).trim();
+      if (!value) return;
       const ok = await copyText(value);
       const original = btn.textContent;
       btn.textContent = ok ? "Copied" : "Failed";
@@ -47,28 +35,9 @@ function wireCopyButtons() {
   });
 }
 
-function buildGallery() {
-  const track = document.getElementById("marquee-track");
-  if (!track) return;
-
-  const frag = document.createDocumentFragment();
-  [...GALLERY, ...GALLERY].forEach((src, index) => {
-    const figure = document.createElement("figure");
-    figure.className = "marquee-item";
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = `SWOGE gallery ${(index % GALLERY.length) + 1}`;
-    img.loading = "lazy";
-    img.decoding = "async";
-    figure.appendChild(img);
-    frag.appendChild(figure);
-  });
-  track.appendChild(frag);
-}
-
 function revealOnScroll() {
   const nodes = document.querySelectorAll(
-    ".about-timeline, .lore-card, .buy-heading, .buy-steps, .rep, .ca-box, .chart-shell, .gallery-head, .token-meta"
+    ".about-timeline, .mascot-frame, .buy-heading, .buy-steps, .rep, .ca-box, .chart-shell, .token-meta, .x-card"
   );
   if (!("IntersectionObserver" in window)) return;
 
@@ -96,6 +65,5 @@ function revealOnScroll() {
 
 document.addEventListener("DOMContentLoaded", () => {
   wireCopyButtons();
-  buildGallery();
   revealOnScroll();
 });
